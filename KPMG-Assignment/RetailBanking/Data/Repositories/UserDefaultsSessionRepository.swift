@@ -1,16 +1,13 @@
 //
-//  SessionStore.swift
+//  UserDefaultsSessionRepository.swift
 //  RetailBanking
 //
-//  Created by apple on 22/12/26.
+//  Created by apple on 23/12/26.
 //
 
 import Foundation
-import Observation
 
-@MainActor
-@Observable
-final class SessionStore {
+final class UserDefaultsSessionRepository: SessionRepository {
     private let defaults: UserDefaults
     private let sessionKey = "privateBank.isLoggedIn"
 

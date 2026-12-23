@@ -16,13 +16,18 @@ final class RemoteCustomerRepository: CustomerRepository {
         // Checks the HTTP status before decoding so a 404/500 does not look like a parse error.
         guard let httpResponse = response as? HTTPURLResponse,
               (200..<300).contains(httpResponse.statusCode) else {
-            throw APIError.invalidResponse
+            throw CustomerError.unavailable
         }
 
-        let users = try JSONDecoder().decode([UserDTO].self, from: data)
+        let users: [UserDTO]
+        do {
+            users = try JSONDecoder().decode([UserDTO].self, from: data)
+        } catch {
+            throw CustomerError.unavailable
+        }
 
         guard let user = users.first else {
-            throw APIError.emptyUsers
+            throw CustomerError.empty
         }
 
         return Customer(

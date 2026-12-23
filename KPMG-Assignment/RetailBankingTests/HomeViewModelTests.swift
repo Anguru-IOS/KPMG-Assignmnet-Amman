@@ -22,7 +22,10 @@ struct HomeViewModelTests {
     func loadSuccessUpdatesState() async {
         let repository = MockCustomerRepository(result: .success(sampleCustomer))
         let store = CustomerStore()
-        let viewModel = HomeViewModel(repository: repository, store: store)
+        let viewModel = HomeViewModel(
+            fetchSignedInCustomer: FetchSignedInCustomerUseCase(repository: repository),
+            store: store
+        )
 
         await viewModel.load()
 
@@ -33,8 +36,11 @@ struct HomeViewModelTests {
 
     @Test("API failure shows the Home error state")
     func loadFailureUpdatesState() async {
-        let repository = MockCustomerRepository(result: .failure(APIError.invalidResponse))
-        let viewModel = HomeViewModel(repository: repository, store: CustomerStore())
+        let repository = MockCustomerRepository(result: .failure(CustomerError.unavailable))
+        let viewModel = HomeViewModel(
+            fetchSignedInCustomer: FetchSignedInCustomerUseCase(repository: repository),
+            store: CustomerStore()
+        )
 
         await viewModel.load()
 
@@ -45,7 +51,10 @@ struct HomeViewModelTests {
     func loadIfNeededUsesCache() async {
         let repository = MockCustomerRepository(result: .success(sampleCustomer))
         let store = CustomerStore()
-        let viewModel = HomeViewModel(repository: repository, store: store)
+        let viewModel = HomeViewModel(
+            fetchSignedInCustomer: FetchSignedInCustomerUseCase(repository: repository),
+            store: store
+        )
 
         await viewModel.loadIfNeeded()
         await viewModel.loadIfNeeded()

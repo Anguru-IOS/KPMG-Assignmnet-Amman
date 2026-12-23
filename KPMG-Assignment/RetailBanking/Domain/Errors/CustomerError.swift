@@ -1,22 +1,22 @@
 //
-//  APIError.swift
+//  CustomerError.swift
 //  RetailBanking
 //
-//  Created by apple on 22/12/26.
+//  Created by apple on 23/12/26.
 //
 
 import Foundation
 
-enum APIError: LocalizedError, Equatable {
-    case invalidResponse
-    case emptyUsers
+enum CustomerError: LocalizedError, Equatable {
+    case unavailable
+    case empty
 
     // User-facing copy for the Home error state. Raw status codes are not useful on screen.
     var errorDescription: String? {
         switch self {
-        case .invalidResponse:
+        case .unavailable:
             return "Unable to load customer details. Please try again."
-        case .emptyUsers:
+        case .empty:
             return "No customer record was returned."
         }
     }

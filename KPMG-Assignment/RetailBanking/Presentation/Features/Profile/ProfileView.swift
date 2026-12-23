@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct ProfileView: View {
-    let customerStore: CustomerStore
-    let onLogout: () -> Void
+    @Bindable var viewModel: ProfileViewModel
 
     var body: some View {
         NavigationStack {
             List {
-                if let customer = customerStore.customer {
+                if let customer = viewModel.customer {
                     Section("Customer") {
                         LabeledContent("Name", value: customer.name)
                         LabeledContent("Username", value: customer.username)
@@ -28,7 +27,7 @@ struct ProfileView: View {
                 }
 
                 Section {
-                    Button("Log out", role: .destructive, action: onLogout)
+                    Button("Log out", role: .destructive, action: viewModel.logout)
                         .accessibilityLabel("Log out")
                 }
             }
@@ -36,4 +35,3 @@ struct ProfileView: View {
         }
     }
 }
-

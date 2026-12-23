@@ -15,7 +15,7 @@ struct LoginViewModelTests {
     func validCredentialsSucceed() async {
         var didLogin = false
         let viewModel = LoginViewModel(
-            authRepository: MockAuthRepository(),
+            loginUseCase: LoginUseCase(authRepository: MockAuthRepository()),
             onSuccess: { didLogin = true }
         )
         viewModel.username = "testuser"
@@ -31,7 +31,7 @@ struct LoginViewModelTests {
     func invalidCredentialsShowError() async {
         var didLogin = false
         let viewModel = LoginViewModel(
-            authRepository: MockAuthRepository(),
+            loginUseCase: LoginUseCase(authRepository: MockAuthRepository()),
             onSuccess: { didLogin = true }
         )
         viewModel.username = "testuser"
@@ -46,7 +46,7 @@ struct LoginViewModelTests {
     @Test("Empty username is rejected before login")
     func emptyUsernameShowsValidationError() async {
         let viewModel = LoginViewModel(
-            authRepository: MockAuthRepository(),
+            loginUseCase: LoginUseCase(authRepository: MockAuthRepository()),
             onSuccess: {}
         )
         viewModel.username = "   "
@@ -60,7 +60,7 @@ struct LoginViewModelTests {
     @Test("Empty password is rejected before login")
     func emptyPasswordShowsValidationError() async {
         let viewModel = LoginViewModel(
-            authRepository: MockAuthRepository(),
+            loginUseCase: LoginUseCase(authRepository: MockAuthRepository()),
             onSuccess: {}
         )
         viewModel.username = "testuser"

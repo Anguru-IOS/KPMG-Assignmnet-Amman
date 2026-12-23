@@ -17,6 +17,7 @@ struct RootView: View {
     let dependencies: AppDependencies
     @State private var route: AppRoute = .splash
     @State private var loginViewModel: LoginViewModel?
+    @State private var profileViewModel: ProfileViewModel?
 
     var body: some View {
         Group {
@@ -32,11 +33,12 @@ struct RootView: View {
                     LoginView(viewModel: loginViewModel)
                 }
             case .home:
-                MainTabView(
-                    homeViewModel: dependencies.homeViewModel,
-                    customerStore: dependencies.customerStore,
-                    onLogout: handleLogout
-                )
+                if let profileViewModel {
+                    MainTabView(
+                        homeViewModel: dependencies.homeViewModel,
+                        profileViewModel: profileViewModel
+                    )
+                }
             }
         }
         .animation(.easeInOut(duration: 0.25), value: route)
@@ -44,8 +46,8 @@ struct RootView: View {
 
     // Decides the first real screen after launch: Login, or Home if a mock session is already stored.
     private func startApp() {
-        if dependencies.sessionStore.isLoggedIn {
-            route = .home
+        if dependencies.restoreSession.execute() {
+            showHome()
         } else {
             showLogin()
         }
@@ -54,16 +56,22 @@ struct RootView: View {
     // Keep one LoginViewModel so typing is not wiped if the root view refreshes.
     private func showLogin() {
         loginViewModel = dependencies.makeLoginViewModel(onSuccess: handleLoginSuccess)
+        profileViewModel = nil
         route = .login
     }
 
-    private func handleLoginSuccess() {
-        dependencies.sessionStore.markLoggedIn()
+    private func showHome() {
+        profileViewModel = dependencies.makeProfileViewModel(onLogout: handleLogout)
         route = .home
     }
 
+    private func handleLoginSuccess() {
+        dependencies.saveSession.execute()
+        showHome()
+    }
+
     private func handleLogout() {
-        dependencies.sessionStore.logout()
+        dependencies.logout.execute()
         dependencies.customerStore.clear()
         showLogin()
     }
