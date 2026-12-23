@@ -9,8 +9,7 @@ import SwiftUI
 
 struct MainTabView: View {
     let homeViewModel: HomeViewModel
-    let customerStore: CustomerStore
-    let onLogout: () -> Void
+    let profileViewModel: ProfileViewModel
 
     var body: some View {
         TabView {
@@ -29,7 +28,7 @@ struct MainTabView: View {
                     Label("Cards", systemImage: "creditcard")
                 }
 
-            ProfileView(customerStore: customerStore, onLogout: onLogout)
+            ProfileView(viewModel: profileViewModel)
                 .tabItem {
                     Label("Profile", systemImage: "person")
                 }

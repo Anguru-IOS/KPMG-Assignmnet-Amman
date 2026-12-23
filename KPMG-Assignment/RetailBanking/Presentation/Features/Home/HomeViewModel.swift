@@ -19,11 +19,11 @@ final class HomeViewModel {
 
     private(set) var state: ViewState = .loading
 
-    private let repository: CustomerRepository
+    private let fetchSignedInCustomer: FetchSignedInCustomerUseCase
     private let store: CustomerStore
 
-    init(repository: CustomerRepository, store: CustomerStore) {
-        self.repository = repository
+    init(fetchSignedInCustomer: FetchSignedInCustomerUseCase, store: CustomerStore) {
+        self.fetchSignedInCustomer = fetchSignedInCustomer
         self.store = store
     }
 
@@ -42,7 +42,7 @@ final class HomeViewModel {
         state = .loading
 
         do {
-            let customer = try await repository.fetchSignedInCustomer()
+            let customer = try await fetchSignedInCustomer.execute()
             store.save(customer)
             state = .loaded(customer)
         } catch {

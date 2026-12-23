@@ -13,9 +13,4 @@ struct Account: Identifiable, Equatable, Hashable {
     let type: String
     let maskedNumber: String
     let balance: Decimal
-
-    // Used on Home and Account Details so we don't repeat currency formatting in every view.
-    var formattedBalance: String {
-        balance.formatted(.currency(code: "GBP"))
-    }
 }

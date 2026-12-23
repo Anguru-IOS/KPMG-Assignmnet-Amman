@@ -16,11 +16,11 @@ final class LoginViewModel {
     var errorMessage: String?
     var isLoading = false
 
-    private let authRepository: AuthRepository
+    private let loginUseCase: LoginUseCase
     private let onSuccess: () -> Void
 
-    init(authRepository: AuthRepository, onSuccess: @escaping () -> Void) {
-        self.authRepository = authRepository
+    init(loginUseCase: LoginUseCase, onSuccess: @escaping () -> Void) {
+        self.loginUseCase = loginUseCase
         self.onSuccess = onSuccess
     }
 
@@ -31,7 +31,7 @@ final class LoginViewModel {
         defer { isLoading = false }
 
         do {
-            try await authRepository.login(username: username, password: password)
+            try await loginUseCase.execute(username: username, password: password)
             onSuccess()
         } catch {
             errorMessage = error.localizedDescription
